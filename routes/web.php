@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
@@ -8,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/beranda', [HomeController::class, 'index'])->name('beranda');
+    Route::get('/admin/produk', [AdminProductController::class, 'index'])->name('admin.products');
 });
 
 Route::middleware('guest')->group(function () {
