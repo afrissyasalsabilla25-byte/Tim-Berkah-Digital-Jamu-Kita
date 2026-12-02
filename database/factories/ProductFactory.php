@@ -19,7 +19,11 @@ class ProductFactory extends Factory
     {
         return [
             'name' => fake()->unique()->words(3, true),
+            'category' => fake()->randomElement(Product::CATEGORIES),
             'price' => fake()->numberBetween(15, 60) * 1000,
+            'stock' => fake()->numberBetween(12, 50),
+            'unit' => 'btl',
+            'tags' => ['Herbal Alami'],
             'image' => null,
             'is_available' => true,
             'description' => fake()->sentence(),

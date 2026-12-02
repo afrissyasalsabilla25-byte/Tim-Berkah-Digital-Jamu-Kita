@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -11,44 +12,53 @@ class HomeController extends Controller
      */
     public function index(): View
     {
-        $products = [
-            [
-                'name' => 'Kunyit Asam Sriwedari',
-                'category_filter' => 'pencernaan',
-                'category_label' => 'PENCERNAAN & KULIT',
-                'top_badge' => 'Terlaris • Dingin Segar',
-                'rating' => '4.9 (240+)',
-                'description' => 'Kunyit biang segar berpadu asam Jawa matang dan gula aren kelapa organik. Menyegarkan tubuh seketika, meluruhkan racun, dan melancarkan sirkulasi peredaran darah.',
-                'attributes' => ['Netto 350ml', 'Manis Sedang', 'Cold-Pressed'],
-                'price' => 28000,
-                'is_available' => true,
-                'image' => 'images/kunyit-asam.jpg',
+        $categoryMeta = [
+            'Pencernaan' => [
+                'filter' => 'pencernaan',
+                'label' => 'PENCERNAAN & DETOKS',
             ],
-            [
-                'name' => 'Beras Kencur Pandan Wangi',
-                'category_filter' => 'stamina',
-                'category_label' => 'PEGAL LINU & NAFSU MAKAN',
-                'top_badge' => 'Favorit Stamina • Hangat/Dingin',
-                'rating' => '5.0 (310+)',
-                'description' => 'Kencur wangi sangrai, beras sangrai pandan wangi halus, cengkeh aromatik, dan madu kaliandra pekat. Menghangatkan badan, mengusir lelah, dan mengembalikan stamina.',
-                'attributes' => ['Netto 350ml', 'Bebas Ampas Kasar', 'Madu Kaliandra'],
-                'price' => 32000,
-                'is_available' => true,
-                'image' => 'images/beras-kencur.jpg',
+            'Stamina & Pegal' => [
+                'filter' => 'stamina',
+                'label' => 'PEGAL LINU & STAMINA',
             ],
-            [
-                'name' => 'Temulawak Jahe Merah',
-                'category_filter' => 'imunitas',
-                'category_label' => 'FUNGSI HATI & DAYA TAHAN',
-                'top_badge' => 'Perlindungan Imun • Detoks',
-                'rating' => '4.8 (180+)',
-                'description' => 'Rimpang temulawak kaya kurkuminoid tinggi berpadu gigitan jahe merah pedas dan serai wangi keraton. Menstimulasi sistem imun, merawat fungsi liver, dan menangkal flu.',
-                'attributes' => ['Netto 350ml', 'Hangat Alami', 'Antioksidan Kuat'],
-                'price' => 35000,
-                'is_available' => true,
-                'image' => 'images/temulawak-jahe.jpg',
+            'Imunitas' => [
+                'filter' => 'imunitas',
+                'label' => 'FUNGSI HATI & DAYA TAHAN',
             ],
         ];
+
+        $products = Product::query()
+            ->orderBy('id')
+            ->get()
+            ->map(function (Product $product) use ($categoryMeta): array {
+                $meta = $categoryMeta[$product->category] ?? [
+                    'filter' => 'pencernaan',
+                    'label' => strtoupper($product->category),
+                ];
+
+                $tags = $product->tags ?? [];
+                $topBadge = $tags !== [] ? $tags[0] : $product->category;
+                $attributes = $tags !== []
+                    ? $tags
+                    : ['100% Herbal Alami', 'Stok '.$product->stock.' '.$product->unit];
+
+                return [
+                    'id' => $product->id,
+                    'name' => $product->name,
+                    'category_filter' => $meta['filter'],
+                    'category_label' => $meta['label'],
+                    'top_badge' => $topBadge,
+                    'rating' => '4.9',
+                    'description' => $product->description ?? 'Racikan herbal alami khas Jamu Kita.',
+                    'attributes' => $attributes,
+                    'price' => $product->price,
+                    'stock' => $product->stock,
+                    'unit' => $product->unit,
+                    'is_available' => $product->is_available && $product->stock > 0,
+                    'image_url' => $product->imageUrl(),
+                ];
+            })
+            ->all();
 
         return view('beranda', [
             'products' => $products,

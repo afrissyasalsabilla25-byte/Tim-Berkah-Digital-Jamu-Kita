@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Product;
 use App\Models\User;
+use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -14,6 +16,8 @@ test('guests are redirected to login when accessing beranda', function () {
 });
 
 test('authenticated user can view beranda page with navbar and product catalog', function () {
+    $this->seed(ProductSeeder::class);
+
     $user = User::factory()->create([
         'name' => 'Ratna Dewi',
     ]);
@@ -31,6 +35,25 @@ test('authenticated user can view beranda page with navbar and product catalog',
         ->assertSee('Beras Kencur Pandan Wangi')
         ->assertSee('Temulawak Jahe Merah')
         ->assertSee('Rp 28.000');
+});
+
+test('beranda reflects updated product price and out of stock state from database', function () {
+    $user = User::factory()->create();
+    Product::factory()->create([
+        'name' => 'Sinom Segar Spesial',
+        'price' => 33000,
+        'stock' => 0,
+        'is_available' => true,
+        'image' => 'products/sinom.jpg',
+    ]);
+
+    $response = $this->actingAs($user)->get(route('home'));
+
+    $response->assertStatus(200)
+        ->assertSee('Sinom Segar Spesial')
+        ->assertSee('Rp 33.000')
+        ->assertSee('Habis')
+        ->assertSee('storage/products/sinom.jpg');
 });
 
 test('user sees beranda page immediately after logging in', function () {
