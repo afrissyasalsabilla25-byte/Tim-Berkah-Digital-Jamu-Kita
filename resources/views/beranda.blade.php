@@ -154,13 +154,12 @@
                                     </div>
 
                                     @if ($product['is_available'])
-                                        <button
-                                            type="button"
+                                        <a
+                                            href="{{ route('orders.create', ['product' => $product['id']]) }}"
                                             class="btn jk-btn-primary rounded-pill px-3 py-2 small jk-add-to-cart"
-                                            data-product="{{ $product['name'] }}"
                                         >
                                             <i class="bi bi-cart-plus me-1"></i>+ Keranjang
-                                        </button>
+                                        </a>
                                     @else
                                         <button type="button" class="btn btn-secondary rounded-pill px-3 py-2 small" disabled>
                                             Habis
