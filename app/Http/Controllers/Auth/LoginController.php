@@ -36,6 +36,10 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
+            if (Auth::user()?->role_id !== null) {
+                return redirect()->route('admin.products');
+            }
+
             return redirect()->intended(route('home'));
         }
 
