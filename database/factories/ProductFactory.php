@@ -19,15 +19,14 @@ class ProductFactory extends Factory
     {
         return [
             'name' => fake()->unique()->words(3, true),
-            'category_filter' => fake()->randomElement(['pencernaan', 'stamina', 'imunitas']),
-            'category_label' => 'HERBAL TRADISIONAL',
-            'top_badge' => 'Segar Alami',
-            'rating' => '4.9 (100+)',
+            'category' => fake()->randomElement(Product::CATEGORIES),
             'price' => fake()->numberBetween(15, 60) * 1000,
+            'stock' => fake()->numberBetween(12, 50),
+            'unit' => 'btl',
+            'tags' => ['Herbal Alami'],
             'image' => null,
             'is_available' => true,
             'description' => fake()->sentence(),
-            'attributes' => ['Netto 350ml', 'Alami'],
         ];
     }
 }

@@ -110,7 +110,7 @@
                         <div class="jk-catalog-card">
                             <div class="jk-catalog-thumb">
                                 <img
-                                    src="{{ asset($product['image']) }}"
+                                    src="{{ $product['image_url'] }}"
                                     alt="{{ $product['name'] }}"
                                     onerror="this.style.display='none'"
                                 >
