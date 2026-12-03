@@ -71,7 +71,7 @@
 
                 <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
                     <a
-                        href="{{ route('home') }}#katalog-produk"
+                        href="{{ route('orders.create') }}"
                         class="jk-cart-btn position-relative text-decoration-none"
                         aria-label="Keranjang Belanja"
                     >

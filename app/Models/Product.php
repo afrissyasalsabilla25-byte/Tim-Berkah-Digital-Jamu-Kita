@@ -6,6 +6,7 @@ use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'category', 'price', 'stock', 'unit', 'tags', 'image', 'is_available', 'description'])]
 class Product extends Model
@@ -31,6 +32,11 @@ class Product extends Model
         'btl',
         'pack',
     ];
+
+    public function orderItems(): HasMany
+    {
+        return $this->hasMany(OrderItem::class);
+    }
 
     /**
      * @return array<string, string>
