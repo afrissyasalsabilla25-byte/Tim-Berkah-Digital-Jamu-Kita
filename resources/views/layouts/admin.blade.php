@@ -44,9 +44,13 @@
                 <div class="jk-admin-section-label">Manajemen Toko</div>
 
                 <nav class="d-flex flex-row flex-lg-column gap-2 flex-wrap">
-                    <a href="{{ route('admin.products') }}" class="jk-admin-nav-link {{ request()->routeIs('admin.products') ? 'active' : '' }}">
+                    <a href="{{ route('admin.products') }}" class="jk-admin-nav-link {{ request()->routeIs('admin.products*') ? 'active' : '' }}">
                         <i class="bi bi-shop"></i>
                         <span>Produk</span>
+                    </a>
+                    <a href="{{ route('admin.orders') }}" class="jk-admin-nav-link {{ request()->routeIs('admin.orders*') ? 'active' : '' }}">
+                        <i class="bi bi-receipt"></i>
+                        <span>Pesanan</span>
                     </a>
                 </nav>
             </div>
@@ -83,7 +87,7 @@
             <header class="jk-admin-topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div class="d-flex align-items-center gap-3 flex-wrap">
                     <span class="font-serif fw-bold fs-5" style="color: var(--jk-text);">
-                        Katalog &amp; Manajemen Produk
+                        @yield('topbar-title', 'Katalog & Manajemen Produk')
                     </span>
                     <span class="jk-admin-status-pill d-inline-flex align-items-center gap-1">
                         <span class="d-inline-block rounded-circle" style="width: 7px; height: 7px; background-color: #b47b2b;"></span>
