@@ -58,7 +58,10 @@
                                         @endif
                                         <div class="fs-4 fw-bold" style="color: var(--jk-primary, #9e3d19);">
                                             Rp {{ number_format($product->price, 0, ',', '.') }}
-                                            <span class="fs-6 fw-normal text-muted">/ botol</span>
+                                            <span class="fs-6 fw-normal text-muted">/ {{ $product->unit }}</span>
+                                        </div>
+                                        <div class="fs-6 text-success fw-semibold mt-1">
+                                            Stok tersedia: {{ $product->stock }} {{ $product->unit }}
                                         </div>
                                     </div>
 
@@ -80,7 +83,7 @@
                                                 name="quantities[{{ $product->id }}]"
                                                 value="{{ $oldQty }}"
                                                 min="0"
-                                                max="99"
+                                                max="{{ $product->stock }}"
                                                 class="form-control text-center fs-4 fw-bold jk-qty-input"
                                                 style="max-width: 90px;"
                                             >
@@ -230,7 +233,8 @@
 
             plusBtn.addEventListener('click', () => {
                 const current = parseInt(input.value || '0', 10) || 0;
-                input.value = Math.min(99, current + 1);
+                const maxStock = parseInt(input.getAttribute('max') || '99', 10) || 99;
+                input.value = Math.min(maxStock, current + 1);
                 updateTotal();
             });
 

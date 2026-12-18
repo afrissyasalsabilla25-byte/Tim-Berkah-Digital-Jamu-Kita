@@ -149,7 +149,12 @@
 
                                 <div class="pt-3 border-top d-flex align-items-center justify-content-between gap-2" style="border-color: var(--jk-border) !important;">
                                     <div>
-                                        <div class="text-muted" style="font-size: 0.72rem;">Harga Botol</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">
+                                            Harga / {{ $product['unit'] }} &bull;
+                                            <span class="{{ $product['is_available'] ? 'text-success fw-semibold' : 'text-danger fw-semibold' }}">
+                                                Stok: {{ $product['stock'] }} {{ $product['unit'] }}
+                                            </span>
+                                        </div>
                                         <div class="jk-price-text">Rp {{ number_format($product['price'], 0, ',', '.') }}</div>
                                     </div>
 

@@ -26,6 +26,7 @@ class OrderController extends Controller
     {
         $products = Product::query()
             ->where('is_available', true)
+            ->where('stock', '>', 0)
             ->orderBy('id')
             ->get();
 
@@ -78,6 +79,7 @@ class OrderController extends Controller
             $products = Product::query()
                 ->whereIn('id', $selectedQuantities->keys()->all())
                 ->where('is_available', true)
+                ->where('stock', '>', 0)
                 ->get()
                 ->keyBy('id');
 
@@ -92,6 +94,12 @@ class OrderController extends Controller
 
             foreach ($selectedQuantities as $productId => $quantity) {
                 $product = $products->get((int) $productId);
+                if ($quantity > $product->stock) {
+                    throw ValidationException::withMessages([
+                        'quantities' => "Stok {$product->name} hanya tersisa {$product->stock} {$product->unit}.",
+                    ]);
+                }
+
                 $price = (int) $product->price;
                 $total += $price * $quantity;
 
