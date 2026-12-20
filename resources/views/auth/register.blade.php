@@ -1,14 +1,14 @@
 @extends('layouts.auth')
 
-@section('title', 'Buat Akun - Jamu Kita')
+@section('title', 'Tambah Akun Admin - Jamu Kita')
 
 @section('content')
 <div class="container-fluid p-0">
     <div class="row g-0 jk-split-wrapper">
-        {{-- Panel Kiri (Branding & Editorial) --}}
+        {{-- Panel Kiri (Branding & Editorial Admin) --}}
         <div class="col-lg-6 jk-split-left">
             <div>
-                <a href="{{ route('login') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none">
+                <a href="{{ route('home') }}" class="d-inline-flex align-items-center gap-2 text-decoration-none">
                     <img
                         src="{{ asset('images/logo projek ppl .jpeg') }}"
                         alt="Logo Jamu Kita"
@@ -23,27 +23,32 @@
 
             <div class="my-4 my-lg-0">
                 <h1 class="jk-split-hero-title mb-3">
-                    Warisan Rempah,<br>
-                    Hidup Lebih Sehat.
+                    Portal Pengelola,<br>
+                    Warisan Rempah Kita.
                 </h1>
                 <p class="jk-split-hero-desc mb-0">
-                    Masuk atau buat akun baru untuk memesan racikan jamu segar, melacak pengiriman, dan menikmati manfaat herbal alami Nusantara.
+                    Tambahkan akun admin baru untuk mengelola katalog produk herbal, memperbarui stok harian, serta memproses pesanan pelanggan Jamu Kita.
                 </p>
             </div>
 
             <div class="jk-split-left-footer">
-                Akses khusus pelanggan &amp; anggota Jamu Kita.
+                Pendaftaran khusus admin operasional &amp; pembukuan Jamu Kita.
             </div>
         </div>
 
-        {{-- Panel Kanan (Form Buat Akun) --}}
+        {{-- Panel Kanan (Form Tambah Akun Admin) --}}
         <div class="col-lg-6 jk-split-right">
             <div class="jk-register-container">
+                <span class="jk-badge-portal mb-3">
+                    <i class="bi bi-person-plus-fill"></i>
+                    Registrasi Admin
+                </span>
+
                 <h2 class="font-serif fw-bold fs-2 mb-2" style="color: var(--jk-text);">
-                    Buat Akun
+                    Buat Akun Admin
                 </h2>
                 <p class="small mb-4" style="color: var(--jk-text-muted); line-height: 1.6;">
-                    Lengkapi data Anda di bawah ini untuk membuat akun baru di Jamu Kita.
+                    Lengkapi data di bawah ini untuk menambahkan akun admin baru di Jamu Kita.
                 </p>
 
                 @if ($errors->any())
@@ -66,27 +71,47 @@
                             id="name"
                             name="name"
                             class="form-control jk-register-input @error('name') is-invalid @enderror"
-                            placeholder="contoh: Ratna Dewi"
+                            placeholder="contoh: Sari Kusuma"
                             value="{{ old('name') }}"
                             required
                             autofocus
                         >
                     </div>
 
-                    {{-- Email atau Nomor WhatsApp --}}
+                    {{-- Email Admin --}}
                     <div class="mb-3">
                         <label for="email" class="form-label small fw-bold mb-1" style="color: var(--jk-text);">
-                            Email atau Nomor WhatsApp
+                            Email Admin
                         </label>
                         <input
-                            type="text"
+                            type="email"
                             id="email"
                             name="email"
                             class="form-control jk-register-input @error('email') is-invalid @enderror"
-                            placeholder="contoh: sari@jamukita.id atau 08123456789"
+                            placeholder="contoh: adminbaru@jamukita.test"
                             value="{{ old('email') }}"
                             required
                         >
+                    </div>
+
+                    {{-- Peran Admin --}}
+                    <div class="mb-3">
+                        <label for="role" class="form-label small fw-bold mb-1" style="color: var(--jk-text);">
+                            Peran Admin
+                        </label>
+                        <select
+                            id="role"
+                            name="role"
+                            class="form-select jk-register-input @error('role') is-invalid @enderror"
+                            required
+                        >
+                            <option value="{{ \App\Models\Role::ADMIN_OPERASIONAL }}" @selected(old('role', \App\Models\Role::ADMIN_OPERASIONAL) === \App\Models\Role::ADMIN_OPERASIONAL)>
+                                Admin Operasional
+                            </option>
+                            <option value="{{ \App\Models\Role::ADMIN_PEMBUKUAN }}" @selected(old('role') === \App\Models\Role::ADMIN_PEMBUKUAN)>
+                                Admin Pembukuan
+                            </option>
+                        </select>
                     </div>
 
                     {{-- Kata Sandi --}}
@@ -123,24 +148,19 @@
                             id="password_confirmation"
                             name="password_confirmation"
                             class="form-control jk-register-input"
-                            placeholder="Masukkan ulang kata sandi Anda"
+                            placeholder="Masukkan ulang kata sandi"
                             required
                         >
                     </div>
 
                     {{-- Submit Button --}}
                     <button type="submit" class="btn jk-btn-primary jk-btn-submit w-100">
-                        Daftar Akun Baru
+                        Daftar Akun Admin Baru
                     </button>
                 </form>
 
-                {{-- Ketentuan & Tautan --}}
-                <p class="mt-3 mb-3" style="font-size: 0.76rem; color: var(--jk-text-muted); line-height: 1.5;">
-                    Dengan mendaftar, Anda menyetujui Ketentuan Layanan dan Kebijakan Privasi Jamu Kita.
-                </p>
-
-                <p class="small mb-3" style="color: var(--jk-text-muted);">
-                    Sudah punya akun?
+                <p class="small mt-4 mb-3" style="color: var(--jk-text-muted);">
+                    Sudah punya akun admin?
                     <a href="{{ route('login') }}" class="jk-link-primary">Masuk di sini</a>
                 </p>
 

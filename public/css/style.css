@@ -536,6 +536,10 @@ main {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+select.jk-register-input {
+    padding-right: 2.25rem;
+}
+
 .jk-register-input:focus {
     border-color: var(--jk-primary);
     box-shadow: 0 0 0 0.2rem rgba(192, 57, 27, 0.12);

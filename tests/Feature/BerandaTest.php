@@ -1,34 +1,21 @@
 <?php
 
 use App\Models\Product;
+use App\Models\Role;
 use App\Models\User;
 use Database\Seeders\ProductSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
 
-test('guests are redirected to login when accessing beranda', function () {
-    $this->get(route('home'))
-        ->assertRedirect(route('login'));
-
-    $this->get(route('beranda'))
-        ->assertRedirect(route('login'));
-});
-
-test('authenticated user can view beranda page with navbar and product catalog', function () {
+test('visitors can access beranda directly without logging in and see admin login button', function () {
     $this->seed(ProductSeeder::class);
 
-    $user = User::factory()->create([
-        'name' => 'Ratna Dewi',
-    ]);
-
-    $response = $this->actingAs($user)->get(route('home'));
-
-    $response->assertStatus(200)
-        ->assertSee('Ratna Dewi')
+    $this->get(route('home'))
+        ->assertStatus(200)
         ->assertSee('Beranda')
-        ->assertDontSee('Pesanan Saya')
-        ->assertSee('Keluar')
+        ->assertSee('Login Admin')
+        ->assertSee(route('login'))
         ->assertSee('Warisan Racikan 1928')
         ->assertSee('Menghidupkan Tradisi Rempah')
         ->assertSee('Katalog Racikan Produk Pilihan')
@@ -36,10 +23,13 @@ test('authenticated user can view beranda page with navbar and product catalog',
         ->assertSee('Beras Kencur Pandan Wangi')
         ->assertSee('Temulawak Jahe Merah')
         ->assertSee('Rp 28.000');
+
+    $this->get(route('beranda'))
+        ->assertStatus(200)
+        ->assertSee('Katalog Racikan Produk Pilihan');
 });
 
 test('beranda reflects updated product price and out of stock state from database', function () {
-    $user = User::factory()->create();
     Product::factory()->create([
         'name' => 'Sinom Segar Spesial',
         'price' => 33000,
@@ -48,7 +38,7 @@ test('beranda reflects updated product price and out of stock state from databas
         'image' => 'products/sinom.jpg',
     ]);
 
-    $response = $this->actingAs($user)->get(route('home'));
+    $response = $this->get(route('home'));
 
     $response->assertStatus(200)
         ->assertSee('Sinom Segar Spesial')
@@ -57,19 +47,22 @@ test('beranda reflects updated product price and out of stock state from databas
         ->assertSee('storage/products/sinom.jpg');
 });
 
-test('user sees beranda page immediately after logging in', function () {
-    $user = User::factory()->create([
-        'name' => 'Ratna Dewi',
-        'password' => bcrypt('secret123'),
+test('authenticated admin sees admin panel link and logout button on beranda navbar', function () {
+    $role = Role::create([
+        'name' => 'Admin Operasional',
+        'slug' => Role::ADMIN_OPERASIONAL,
     ]);
 
-    $response = $this->followingRedirects()->post(route('login.authenticate'), [
-        'email' => $user->email,
-        'password' => 'secret123',
+    $admin = User::factory()->create([
+        'name' => 'Admin Jamu',
+        'role_id' => $role->id,
     ]);
 
-    $this->assertAuthenticatedAs($user);
+    $response = $this->actingAs($admin)->get(route('home'));
+
     $response->assertStatus(200)
-        ->assertSee('Katalog Racikan Produk Pilihan')
-        ->assertSee('Ratna Dewi');
+        ->assertSee('Admin Jamu')
+        ->assertSee('Panel Admin')
+        ->assertSee('Keluar')
+        ->assertDontSee('Login Admin');
 });

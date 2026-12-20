@@ -8,9 +8,7 @@
             >
             <div class="d-flex flex-column">
                 <span class="jk-brand-title">Jamu Kita</span>
-                @guest
-                    <span class="jk-brand-subtitle">Apotek Herbal Tradisional</span>
-                @endguest
+                <span class="jk-brand-subtitle">Apotek Herbal Tradisional</span>
             </div>
         </a>
 
@@ -26,80 +24,83 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        @guest
-            <div class="collapse navbar-collapse justify-content-end mt-3 mt-lg-0" id="jkNavbarNav">
-                <ul class="navbar-nav align-items-lg-center gap-2">
-                    <li class="nav-item">
-                        <a class="jk-nav-pill d-inline-block" href="{{ route('login') }}#tentang-kami">
-                            Tentang Kami
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="btn jk-btn-primary jk-btn-nav-login" href="{{ route('login') }}#portal-login">
-                            Login
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        @else
-            <div class="collapse navbar-collapse mt-3 mt-lg-0" id="jkNavbarNav">
-                <ul class="navbar-nav align-items-lg-center gap-2 ms-lg-4 me-auto" id="jkMainNavLinks">
-                    <li class="nav-item">
-                        <a
-                            class="jk-nav-link d-inline-block {{ request()->routeIs('home', 'beranda') ? 'jk-nav-pill-active' : '' }}"
-                            href="{{ route('home') }}"
-                            data-nav-target="beranda"
-                        >
-                            Beranda
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a
-                            class="jk-nav-link d-inline-block"
-                            href="{{ route('home') }}#katalog-produk"
-                            data-nav-target="katalog-produk"
-                        >
-                            Produk
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a
-                            class="jk-nav-link d-inline-block"
-                            href="{{ route('home') }}#tentang-jamu-kita"
-                            data-nav-target="tentang-jamu-kita"
-                        >
-                            Profil / Akun
-                        </a>
-                    </li>
-                </ul>
-
-                <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0">
+        <div class="collapse navbar-collapse mt-3 mt-lg-0" id="jkNavbarNav">
+            <ul class="navbar-nav align-items-lg-center gap-2 ms-lg-4 me-auto" id="jkMainNavLinks">
+                <li class="nav-item">
                     <a
-                        href="{{ route('orders.create') }}"
-                        class="jk-cart-btn position-relative text-decoration-none"
-                        aria-label="Keranjang Belanja"
+                        class="jk-nav-link d-inline-block {{ request()->routeIs('home', 'beranda') ? 'jk-nav-pill-active' : '' }}"
+                        href="{{ route('home') }}"
+                        data-nav-target="beranda"
                     >
-                        <i class="bi bi-bag fs-5"></i>
-                        <span class="jk-cart-dot" id="jkCartBadge" aria-hidden="true"></span>
+                        Beranda
                     </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="jk-nav-link d-inline-block"
+                        href="{{ route('home') }}#katalog-produk"
+                        data-nav-target="katalog-produk"
+                    >
+                        Produk
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a
+                        class="jk-nav-link d-inline-block"
+                        href="{{ route('home') }}#tentang-jamu-kita"
+                        data-nav-target="tentang-jamu-kita"
+                    >
+                        Profil Usaha
+                    </a>
+                </li>
+            </ul>
 
-                    <span class="jk-user-name fw-semibold small">
+            <div class="d-flex flex-wrap align-items-center gap-2 gap-lg-3 mt-3 mt-lg-0">
+                <a
+                    href="{{ route('orders.create') }}"
+                    class="jk-cart-btn position-relative text-decoration-none"
+                    aria-label="Pesan Jamu"
+                    title="Pesan Jamu"
+                >
+                    <i class="bi bi-bag fs-5"></i>
+                    <span class="jk-cart-dot" id="jkCartBadge" aria-hidden="true"></span>
+                </a>
+
+                @guest
+                    <a
+                        href="{{ route('login') }}"
+                        class="btn jk-btn-outline-soft btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-2 text-nowrap"
+                    >
+                        <i class="bi bi-shield-lock"></i>
+                        <span>Login Admin</span>
+                    </a>
+                @else
+                    @if (Auth::user()?->role_id !== null)
+                        <a
+                            href="{{ route('admin.products') }}"
+                            class="btn jk-btn-primary btn-sm rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1 text-nowrap"
+                        >
+                            <i class="bi bi-speedometer2"></i>
+                            <span>Panel Admin</span>
+                        </a>
+                    @endif
+
+                    <span class="jk-user-name fw-semibold small text-nowrap">
                         {{ Auth::user()->name }}
                     </span>
 
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                    <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
                         @csrf
                         <button type="submit" class="btn jk-btn-outline-soft btn-sm rounded-pill px-3">
                             Keluar
                         </button>
                     </form>
-                </div>
+                @endguest
             </div>
-        @endguest
+        </div>
     </div>
 </nav>
 
-@auth
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const navLinks = document.querySelectorAll('#jkMainNavLinks .jk-nav-link');
@@ -148,4 +149,3 @@
         }
     });
 </script>
-@endauth

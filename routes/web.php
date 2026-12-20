@@ -8,9 +8,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/beranda', [HomeController::class, 'index'])->name('beranda');
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', [HomeController::class, 'index'])->name('home');
-    Route::get('/beranda', [HomeController::class, 'index'])->name('beranda');
     Route::get('/admin/produk', [AdminProductController::class, 'index'])->name('admin.products');
     Route::post('/admin/produk', [AdminProductController::class, 'store'])->name('admin.products.store');
     Route::put('/admin/produk/{product}', [AdminProductController::class, 'update'])->name('admin.products.update');

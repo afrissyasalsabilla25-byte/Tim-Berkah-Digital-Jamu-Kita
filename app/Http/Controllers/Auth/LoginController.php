@@ -11,7 +11,7 @@ use Illuminate\View\View;
 class LoginController extends Controller
 {
     /**
-     * Display the login page.
+     * Display the admin login page.
      */
     public function showLoginForm(): View
     {
@@ -19,7 +19,7 @@ class LoginController extends Controller
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Handle an incoming admin authentication request.
      */
     public function authenticate(Request $request): RedirectResponse
     {
@@ -27,7 +27,7 @@ class LoginController extends Controller
             'email' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'Email atau nomor WhatsApp wajib diisi.',
+            'email.required' => 'Email admin wajib diisi.',
             'password.required' => 'Kata sandi wajib diisi.',
         ]);
 
@@ -36,20 +36,26 @@ class LoginController extends Controller
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
 
-            if (Auth::user()?->role_id !== null) {
-                return redirect()->route('admin.products');
+            if (Auth::user()?->role_id === null) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return back()->withErrors([
+                    'email' => 'Akun ini tidak memiliki hak akses admin.',
+                ])->onlyInput('email');
             }
 
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route('admin.products'));
         }
 
         return back()->withErrors([
-            'email' => 'Email/WhatsApp atau kata sandi yang Anda masukkan tidak sesuai.',
+            'email' => 'Email atau kata sandi admin yang Anda masukkan tidak sesuai.',
         ])->onlyInput('email');
     }
 
     /**
-     * Log the user out of the application.
+     * Log the admin user out of the application.
      */
     public function logout(Request $request): RedirectResponse
     {
