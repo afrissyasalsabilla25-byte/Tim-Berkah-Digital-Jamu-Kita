@@ -27,6 +27,7 @@ test('authenticated user can view beranda page with navbar and product catalog',
     $response->assertStatus(200)
         ->assertSee('Ratna Dewi')
         ->assertSee('Beranda')
+        ->assertDontSee('Pesanan Saya')
         ->assertSee('Keluar')
         ->assertSee('Warisan Racikan 1928')
         ->assertSee('Menghidupkan Tradisi Rempah')

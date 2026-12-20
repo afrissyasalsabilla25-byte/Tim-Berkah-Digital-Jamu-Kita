@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\Role;
 use App\Models\User;
@@ -213,6 +214,34 @@ test('admin can delete a product and its uploaded image', function () {
 
     expect(Product::find($product->id))->toBeNull();
     Storage::disk('public')->assertMissing($imagePath);
+});
+
+test('admin cannot delete a product that already appears in an order', function () {
+    Storage::fake('public');
+    $admin = createAdminUser();
+    $imagePath = UploadedFile::fake()->image('ordered-product.jpg')->store('products', 'public');
+    $product = Product::factory()->create(['image' => $imagePath]);
+
+    $order = Order::create([
+        'order_code' => 'JK-TEST-001',
+        'customer_name' => 'Pelanggan Uji',
+        'phone' => '081234567890',
+        'address' => 'Jl. Uji No. 1, Yogyakarta',
+        'total' => $product->price,
+    ]);
+    $order->items()->create([
+        'product_id' => $product->id,
+        'quantity' => 1,
+        'price' => $product->price,
+    ]);
+
+    $response = $this->actingAs($admin)->delete(route('admin.products.destroy', $product));
+
+    $response->assertRedirect(route('admin.products'))
+        ->assertSessionHas('error');
+
+    expect(Product::find($product->id))->not->toBeNull();
+    Storage::disk('public')->assertExists($imagePath);
 });
 
 test('product update validates required fields and image file type', function () {

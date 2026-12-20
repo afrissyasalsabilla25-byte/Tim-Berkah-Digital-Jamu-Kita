@@ -85,9 +85,18 @@ class ProductController extends Controller
     {
         $this->authorizeAdmin();
 
+        if ($product->orderItems()->exists()) {
+            return redirect()
+                ->route('admin.products')
+                ->with('error', "Produk \"{$product->name}\" tidak dapat dihapus karena sudah tercatat di riwayat pesanan. "
+                    .'Bila produk tidak ingin dijual lagi, nonaktifkan melalui form Ubah Produk (Status: Nonaktif).');
+        }
+
         $name = $product->name;
-        $this->deleteStoredImage($product->image);
+        $image = $product->image;
+
         $product->delete();
+        $this->deleteStoredImage($image);
 
         return redirect()
             ->route('admin.products')
