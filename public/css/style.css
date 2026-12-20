@@ -17,7 +17,9 @@ html {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    -webkit-font-smoothing: antialiased;
     background-color: var(--jk-bg);
     color: var(--jk-text);
     min-height: 100vh;
@@ -30,7 +32,8 @@ main {
 }
 
 .font-serif {
-    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.015em;
 }
 
 /* Navbar */
@@ -52,11 +55,12 @@ main {
 }
 
 .jk-brand-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
     color: var(--jk-text);
-    line-height: 1.1;
+    line-height: 1.15;
 }
 
 .jk-brand-subtitle {
@@ -128,10 +132,11 @@ main {
 }
 
 .jk-hero-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: clamp(2.1rem, 4.5vw, 3.35rem);
-    line-height: 1.15;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     color: var(--jk-text);
 }
 
@@ -476,9 +481,10 @@ main {
 }
 
 .jk-split-brand-text {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
     color: #ffffff;
 }
 
@@ -487,10 +493,11 @@ main {
 }
 
 .jk-split-hero-title {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: clamp(2.1rem, 3.8vw, 3rem);
-    line-height: 1.15;
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     color: #ffffff;
 }
 
@@ -674,10 +681,11 @@ main {
 }
 
 .jk-stat-value {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
     font-size: 1.05rem;
-    line-height: 1.2;
+    line-height: 1.25;
+    font-variant-numeric: lining-nums tabular-nums;
     white-space: nowrap;
 }
 
@@ -800,7 +808,7 @@ main {
 
 /* Modal Ubah Produk (Ukuran Ringkas & Nyaman di Laptop) */
 .jk-modal-dialog {
-    max-width: 560px;
+    max-width: 600px;
 }
 
 .jk-modal-content {
@@ -852,7 +860,17 @@ main {
     border-radius: 10px;
     padding: 0.48rem 0.8rem;
     color: var(--jk-text);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+}
+
+.jk-modal-input,
+.jk-modal-select {
+    min-height: 38px;
+}
+
+.jk-modal-select {
+    padding-right: 2.25rem;
 }
 
 .jk-modal-input:focus,
@@ -869,7 +887,8 @@ main {
     background-color: #ffffff;
     border: 1px solid #eadfd1;
     border-radius: 10px;
-    padding: 0.18rem;
+    padding: 0.18rem 0.25rem;
+    height: 38px;
     gap: 0.2rem;
 }
 
@@ -884,6 +903,7 @@ main {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    flex-shrink: 0;
     transition: background-color 0.15s ease;
 }
 
@@ -898,15 +918,24 @@ main {
 }
 
 .jk-stepper-input {
-    width: 46px;
+    width: 44px;
     border: none;
     text-align: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 700;
-    font-size: 0.95rem;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1.2;
     color: var(--jk-text);
     background: transparent;
     outline: none;
+    -moz-appearance: textfield;
+}
+
+.jk-stepper-input::-webkit-outer-spin-button,
+.jk-stepper-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 .jk-btn-modal-cancel {
@@ -1086,12 +1115,14 @@ main {
     height: 100%;
 }
 
-.jk-stat-value {
-    font-family: 'Playfair Display', Georgia, serif;
+.jk-stat-box .jk-stat-value,
+.jk-beranda-hero-card .jk-stat-value {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: 1.45rem;
+    font-size: 1.35rem;
+    font-variant-numeric: lining-nums tabular-nums;
     color: #9e3d19;
-    line-height: 1.2;
+    line-height: 1.25;
 }
 
 .jk-stat-label {
@@ -1200,8 +1231,10 @@ main {
 }
 
 .jk-price-text {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-weight: 700;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
+    font-variant-numeric: lining-nums tabular-nums;
     color: var(--jk-primary);
+    line-height: 1.25;
 }

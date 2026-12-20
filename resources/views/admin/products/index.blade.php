@@ -213,7 +213,7 @@
                                 </div>
                             </td>
                             <td>
-                                <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center gap-2 flex-nowrap text-nowrap">
                                     <span class="fw-bold small" style="color: {{ $isLowStock ? 'var(--jk-primary)' : 'var(--jk-text)' }};">
                                         {{ $product->stock }} {{ $product->unit }}
                                     </span>
@@ -224,7 +224,7 @@
                                     @endif
                                 </div>
                             </td>
-                            <td>
+                            <td class="text-nowrap">
                                 @if (! $product->is_available)
                                     <span class="badge rounded-pill px-2 py-1 fw-semibold" style="background-color: #efe9e2; color: #735e52; font-size: 0.74rem;">
                                         <span class="d-inline-block rounded-circle me-1" style="width: 6px; height: 6px; background-color: #735e52;"></span>
@@ -242,10 +242,10 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="text-end">
+                            <td class="text-end text-nowrap">
                                 <button
                                     type="button"
-                                    class="btn jk-btn-table-edit"
+                                    class="btn jk-btn-table-edit text-nowrap"
                                     data-bs-toggle="modal"
                                     data-bs-target="#editProductModal"
                                     data-mode="edit"
@@ -294,6 +294,8 @@
                 method="POST"
                 action="{{ old('_form_action', route('admin.products.store')) }}"
                 enctype="multipart/form-data"
+                class="d-flex flex-column overflow-hidden"
+                style="min-height: 0; max-height: 100%;"
             >
                 @csrf
                 <input type="hidden" name="_method" id="modalFormMethod" value="{{ old('_method', 'POST') }}">
@@ -303,12 +305,14 @@
                 <input type="hidden" name="_preview_image" id="modalPreviewImageInput" value="{{ old('_preview_image', asset('images/kunyit-asam.jpg')) }}">
 
                 {{-- Header Pill --}}
-                <div class="mb-3">
+                <div class="mb-3 flex-shrink-0">
                     <button type="button" class="jk-modal-back-pill" data-bs-dismiss="modal" id="editProductModalLabel">
                         <i class="bi bi-arrow-left"></i>
                         <span id="modalTitlePill">{{ old('_modal_mode') === 'create' ? 'Tambah Produk' : 'Ubah Produk' }}</span>
                     </button>
                 </div>
+
+                <div class="modal-body p-0 pe-1" style="min-height: 0; overflow-y: auto;">
 
                 {{-- Panel Atas: Foto & Info Utama --}}
                 <div class="jk-modal-panel mb-2">
@@ -351,7 +355,7 @@
                                     name="name"
                                     id="modalProductName"
                                     value="{{ old('name') }}"
-                                    class="form-control jk-modal-input font-serif @error('name') is-invalid @enderror"
+                                    class="form-control jk-modal-input fw-semibold @error('name') is-invalid @enderror"
                                     placeholder="Masukkan nama racikan jamu"
                                     required
                                 >
@@ -390,8 +394,8 @@
                                     <label for="modalProductPrice" class="form-label small fw-bold mb-1" style="color: var(--jk-text); font-size: 0.78rem;">
                                         Harga (Rp)
                                     </label>
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white border-end-0" style="border-color: #eadfd1; color: var(--jk-text-muted); border-radius: 10px 0 0 10px;">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white border-end-0" style="border-color: #eadfd1; color: var(--jk-text-muted); border-radius: 10px 0 0 10px; font-size: 0.86rem;">
                                             Rp
                                         </span>
                                         <input
@@ -474,9 +478,10 @@
                         >{{ old('description') }}</textarea>
                     </div>
                 </div>
+                </div>
 
                 {{-- Footer Modal --}}
-                <div class="d-flex justify-content-between align-items-center gap-2">
+                <div class="d-flex justify-content-between align-items-center gap-2 pt-2 flex-shrink-0">
                     <div>
                         <button
                             type="button"
